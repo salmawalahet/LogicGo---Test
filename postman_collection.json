@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "HelmetGuard API - Starter Checks",
+    "description": "Starter request checklist. Set baseUrl and zoneId after implementing the API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "zoneId",
+      "value": "REPLACE_AFTER_ZONE_CREATION"
+    },
+    {
+      "key": "inspectionId",
+      "value": "REPLACE_AFTER_INSPECTION"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Create Zone (expect 201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/zones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Workshop A\",\"site_code\":\"WS-A\",\"min_compliance_pct\":90}"
+        }
+      }
+    },
+    {
+      "name": "2 Invalid Zone Threshold (expect 422)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/zones",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Bad Zone\",\"site_code\":\"BAD-1\",\"min_compliance_pct\":120}"
+        }
+      }
+    },
+    {
+      "name": "3 Inspect Compliant Image (expect 200)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/zones/{{zoneId}}/inspect",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 Inspect Violation Image (expect 200)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/zones/{{zoneId}}/inspect",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 Missing Zone (expect 404)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/zones/000000000000000000000000/inspect",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6 Invalid File (expect 400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/zones/{{zoneId}}/inspect",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7 Get Annotated Image (expect image/jpeg)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inspections/{{inspectionId}}/annotated"
+      }
+    },
+    {
+      "name": "8 Get Zone Analytics (expect 200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/zones/{{zoneId}}/stats"
+      }
+    }
+  ]
+}

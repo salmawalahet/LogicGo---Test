@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pymongo
+motor
+python-dotenv
+ultralytics
+opencv-python-headless
+numpy
+Pillow

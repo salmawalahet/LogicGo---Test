@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelmetGuard | PPE Compliance Monitor</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>HelmetGuard</h1>
+        <p>Two-Stage PPE Compliance Monitoring System</p>
+    </div>
+    <div class="api-indicator">
+        <span class="indicator-dot"></span>
+        API Dashboard
+    </div>
+</header>
+
+<div class="dashboard-layout">
+
+    <!-- Zone Sidebar -->
+    <aside class="sidebar">
+        <div class="section-heading">
+            <h2>Monitoring Zones</h2>
+            <button id="addZoneButton" type="button">+ Add</button>
+        </div>
+
+        <button id="refreshZones" class="secondary-button" type="button">
+            Refresh Zones
+        </button>
+
+        <ul id="zoneList">
+            <li>Loading zones...</li>
+        </ul>
+
+        <div class="selected-zone">
+            <h3>Selected Zone</h3>
+            <p id="selectedZoneName">No zone selected</p>
+            <small id="selectedSiteCode">Select a monitoring zone</small>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+
+        <section class="welcome-section">
+            <div>
+                <h2>Compliance Overview</h2>
+                <p>Monitor worker safety and helmet compliance.</p>
+            </div>
+            <button id="refreshStats" class="secondary-button" type="button">
+                Refresh Statistics
+            </button>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <p>Total Inspections</p>
+                <h2 id="totalInspections">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Average Compliance</p>
+                <h2 id="averageCompliance">0%</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Total Violations</p>
+                <h2 id="totalViolations">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Peak Headcount</p>
+                <h2 id="peakHeadcount">0</h2>
+            </article>
+        </section>
+
+        <!-- Inspection Upload -->
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>New Inspection</h2>
+                    <p>Upload a factory image for PPE analysis.</p>
+                </div>
+            </div>
+
+            <div class="upload-controls">
+                <input
+                    id="zoneSelect"
+                    type="hidden"
+                >
+
+                <label for="imageFile">Select image (JPEG or PNG, max 5 MB)</label>
+                <input
+                    id="imageFile"
+                    type="file"
+                    accept="image/jpeg,image/png"
+                >
+
+                <button id="inspectButton" type="button">
+                    Run Inspection
+                </button>
+            </div>
+
+            <div id="status" class="status-message" role="status">
+                Select a zone and upload an image.
+            </div>
+
+            <div class="images">
+                <figure>
+                    <figcaption>Original Image</figcaption>
+                    <img id="originalPreview" alt="Original uploaded image">
+                </figure>
+
+                <figure>
+                    <figcaption>Annotated Inspection</figcaption>
+                    <img id="annotatedPreview" alt="Annotated inspection result">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Inspection History -->
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Inspection History</h2>
+                    <p>Review previous zone inspections.</p>
+                </div>
+
+                <button id="loadHistory" class="secondary-button" type="button">
+                    Load History
+                </button>
+            </div>
+
+            <div id="history">
+                Select a zone to view inspection history.
+            </div>
+
+            <div class="pagination">
+                <button id="previousPage" class="secondary-button" type="button">
+                    Previous
+                </button>
+
+                <span id="pageInfo">Page 1</span>
+
+                <button id="nextPage" class="secondary-button" type="button">
+                    Next
+                </button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Add Zone Modal -->
+<dialog id="zoneModal">
+    <form id="zoneForm">
+        <div class="modal-heading">
+            <h2>Add Monitoring Zone</h2>
+            <button id="closeZoneModal" type="button" aria-label="Close">×</button>
+        </div>
+
+        <label for="zoneName">Zone Name</label>
+        <input
+            id="zoneName"
+            name="name"
+            placeholder="Main Factory"
+            required
+        >
+
+        <label for="siteCode">Site Code</label>
+        <input
+            id="siteCode"
+            name="site_code"
+            placeholder="FACTORY001"
+            required
+        >
+
+        <label for="minimumCompliance">Minimum Compliance (%)</label>
+        <input
+            id="minimumCompliance"
+            name="min_compliance_pct"
+            type="number"
+            min="50"
+            max="100"
+            value="85"
+            required
+        >
+
+        <div id="zoneFormMessage" role="alert"></div>
+
+        <button type="submit">Create Zone</button>
+    </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
